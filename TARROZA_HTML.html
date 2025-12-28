@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advocacy Presentation</title>
+    <style>
+        :root {
+            --bg-canvas: #d0d7de;
+            --slide-bg: #e9eff1;
+            --sidebar-blue: #7a86a1;
+            --text-navy: #4b5f7a;
+            --circle-teal: #bdcfce;
+            --white: #ffffff;
+            --effects-blue: #556f8b;
+            --effects-light: #e9eff2;
+            --header-teal: #48a0a0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-canvas);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            padding: 40px 0;
+        }
+
+        .slide {
+            width: 960px;
+            height: 540px;
+            background-color: var(--slide-bg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        /* --- NAVIGATION & ICONS --- */
+        .home-icon-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 100;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .home-icon-container svg { width: 24px; height: 24px; stroke: var(--text-navy); }
+
+        /* --- CONTENTS SLIDE --- */
+        .contents-wrapper { display: flex; width: 100%; height: 100%; }
+        .left-image { width: 40%; background-image: url("Picture1.png"); background-size: cover; background-position: center; }
+        .right-content { width: 60%; background-color: #eef2f1; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .contents-title { font-size: 36px; letter-spacing: 2px; color: var(--text-navy); margin-bottom: 10px; font-weight: bold; }
+        .line { width: 120px; height: 4px; background-color: var(--text-navy); margin-bottom: 40px; }
+        .advocacy-label-box { background-color: #cfdedd; padding: 10px 40px; border-radius: 6px; font-weight: bold; color: #0b4cff; text-decoration: underline; margin-bottom: 40px; cursor: pointer; }
+        .icons { display: flex; gap: 20px; }
+        .icon-box { width: 85px; height: 85px; border-radius: 14px; background-color: var(--white); border: 4px solid var(--text-navy); overflow: hidden; transition: transform 0.2s; cursor: pointer; }
+        .icon-box:hover { transform: scale(1.1); }
+        .icon-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- REALITY SLIDE --- */
+        .reality-wrapper { display: flex; width: 100%; height: 100%; }
+        .reality-left { width: 45%; background-color: var(--sidebar-blue); position: relative; display: flex; justify-content: center; align-items: center; }
+        .reality-image-main { width: 80%; height: 80%; background-size: cover; background-position: center; border: 8px solid white; box-shadow: 10px 10px 20px rgba(0,0,0,0.2); z-index: 2; }
+        .reality-right { width: 55%; padding: 60px; display: flex; flex-direction: column; justify-content: center; background-color: var(--slide-bg); }
+        .reality-right h2 { color: var(--text-navy); font-size: 2.5rem; font-weight: 900; margin: 0; line-height: 1; }
+        .reality-right .sub-title { color: var(--sidebar-blue); font-weight: bold; letter-spacing: 2px; margin-bottom: 20px; }
+        .reality-right p { color: #444; line-height: 1.6; font-size: 1.1rem; border-left: 4px solid var(--circle-teal); padding-left: 20px; }
+
+        /* --- CAUSES SLIDE --- */
+        .causes-container { padding: 30px 50px; height: 100%; }
+        .causes-header-area { display: flex; align-items: center; margin-left: 60px; margin-bottom: 25px; }
+        .causes-title-text { 
+            color: var(--text-navy); 
+            font-size: 42px; 
+            font-weight: 900; 
+            letter-spacing: 2px; 
+            border-bottom: 6px solid var(--effects-blue);
+            padding-bottom: 5px; 
+            line-height: 1; 
+        }
+        .causes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .cause-item { display: flex; flex-direction: column; }
+        .cause-text { font-size: 1.05rem; line-height: 1.4; color: var(--text-navy); margin-bottom: 15px; text-align: justify; }
+        .cause-text strong { font-size: 1.15rem; display: inline; }
+        .cause-img-frame { width: 100%; height: 230px; border: 2px solid var(--text-navy); overflow: hidden; }
+        .cause-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- EFFECTS SLIDE --- */
+        .effects-wrapper { display: flex; width: 100%; height: 100%; }
+        .effects-left { 
+            width: 50%; 
+            background-color: var(--effects-light); 
+            padding: 60px 40px 40px 80px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+        }
+        .effects-right { 
+            width: 50%; 
+            background-color: var(--effects-blue); 
+            padding: 60px 80px 40px 40px; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+        }
+        .effects-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+        .effects-title-text { 
+            font-size: 48px; 
+            font-weight: 900; 
+            color: var(--effects-blue); 
+            border-bottom: 6px solid var(--effects-blue);
+            line-height: 0.9;
+            padding-bottom: 5px;
+        }
+        .effects-list { list-style: none; padding: 0; margin: 0; }
+        .effects-item { margin-bottom: 30px; position: relative; padding-left: 25px; }
+        .effects-item::before { 
+            content: "•"; 
+            position: absolute; 
+            left: 0; 
+            font-size: 24px; 
+            top: -5px; 
+            /* UPDATED: Bullet point color matches the font color */
+            color: var(--effects-blue); 
+        }
+        .effects-item strong { display: block; font-size: 1.2rem; margin-bottom: 5px; color: var(--effects-blue); }
+        .effects-item p { margin: 0; font-size: 1rem; line-height: 1.4; text-align: justify; font-weight: bold; color: var(--effects-blue); }
+
+        /* Special rules for the dark blue right side */
+        .effects-right .effects-item::before { color: white; }
+        .effects-right .effects-item strong, 
+        .effects-right .effects-item p { color: white; }
+
+        /* --- SOLUTION SLIDE --- */
+        .solution-container { padding: 30px 50px; height: 100%; display: flex; flex-direction: column; }
+        .solution-header { display: flex; align-items: center; gap: 15px; margin-left: 10px; margin-bottom: 25px; margin-top: 10px; }
+        .solution-icon-box { 
+            border: 3px solid var(--text-navy); 
+            padding: 5px; 
+            border-radius: 8px; 
+            display: flex; 
+            align-items: center; 
+        }
+        .solution-icon-box svg { width: 30px; height: 30px; stroke: var(--text-navy); }
+        .solution-title-text { 
+            color: var(--text-navy); 
+            font-size: 42px; 
+            font-weight: 900; 
+            letter-spacing: 2px; 
+            border-bottom: 5px solid var(--text-navy); 
+            padding-bottom: 5px; 
+            line-height: 1; 
+        }
+        .solution-grid { display: flex; gap: 30px; align-items: flex-start; }
+        .solution-img-frame { flex: 1; border: 2px solid var(--text-navy); height: 320px; overflow: hidden; }
+        .solution-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .solution-list { flex: 1; list-style: none; padding: 0; margin: 0; }
+        .solution-list li { 
+            margin-bottom: 25px; 
+            font-size: 1.1rem; 
+            color: var(--text-navy); 
+            line-height: 1.4; 
+            position: relative; 
+            padding-left: 20px; 
+            text-align: justify;
+        }
+        .solution-list li::before { content: "•"; position: absolute; left: 0; }
+        .solution-list li strong { font-size: 1.15rem; }
+
+        /* --- TITLE SLIDE DECORATIONS --- */
+        .sidebar { position: absolute; left: 0; top: 0; bottom: 0; width: 150px; background-color: var(--sidebar-blue); }
+        .main-img-container { position: absolute; left: 80px; top: 50px; width: 260px; height: 440px; background-image: url("Picture6.png"); background-size: cover; z-index: 2; box-shadow: 10px 10px 20px rgba(0,0,0,0.1); }
+        .title-group { position: absolute; right: 0; width: 600px; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-right: 50px; }
+        .hr-line { width: 400px; height: 5px; background-color: var(--text-navy); margin: 15px 0; }
+        .main-title { color: var(--text-navy); font-size: 2.8rem; font-weight: 900; line-height: 1.1; margin: 10px 0; }
+        .author-tag { position: absolute; bottom: 30px; right: 40px; text-align: right; color: var(--text-navy); font-weight: 700; }
+        .circle { position: absolute; background-color: var(--circle-teal); border-radius: 50%; }
+        .c1 { width: 150px; height: 150px; top: -60px; right: -40px; }
+        .c2 { width: 180px; height: 180px; bottom: -80px; left: 280px; z-index: 3; }
+    </style>
+</head>
+<body>
+
+    <div class="slide" id="contents">
+        <div class="contents-wrapper">
+            <div class="left-image"></div>
+            <div class="right-content">
+                <div class="contents-title">CONTENTS</div>
+                <div class="line"></div>
+                <div class="advocacy-label-box" onclick="document.getElementById('main-title').scrollIntoView({behavior: 'smooth'})">ADVOCACY</div>
+                <div class="icons">
+                    <div class="icon-box" onclick="document.getElementById('reality').scrollIntoView({behavior: 'smooth'})"><img src="Picture2.png"></div>
+                    <div class="icon-box" onclick="document.getElementById('causes').scrollIntoView({behavior: 'smooth'})"><img src="Picture3.png"></div>
+                    <div class="icon-box" onclick="document.getElementById('effects').scrollIntoView({behavior: 'smooth'})"><img src="Picture4.png"></div>
+                    <div class="icon-box" onclick="document.getElementById('solutions').scrollIntoView({behavior: 'smooth'})"><img src="Picture5.png"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="main-title">
+        <a href="#contents" class="home-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <div class="sidebar"></div>
+        <div class="main-img-container"></div>
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="title-group">
+            <div style="font-weight: 800; letter-spacing: 4px; color: var(--text-navy);">ADVOCACY</div>
+            <div class="hr-line"></div>
+            <h1 class="main-title">ENGINEERING<br>FLOOD-RESILIENT<br>COMMUNITIES</h1>
+            <div class="hr-line"></div>
+        </div>
+        <div class="author-tag">KRYSTLE NEYS D. TARROZA<br>BSCE-2B</div>
+    </div>
+
+    <div class="slide" id="reality">
+        <a href="#contents" class="home-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <div class="reality-wrapper">
+            <div class="reality-left">
+                <div class="circle" style="width: 180px; height: 180px; top: -50px; left: -50px; opacity: 0.6;"></div>
+                <div class="reality-image-main" style="background-image: url('Picture7.png');"></div>
+                <div class="circle" style="width: 140px; height: 140px; bottom: -30px; right: -30px; z-index: 3;"></div>
+            </div>
+            <div class="reality-right">
+                <div class="sub-title">THE CONTEXT</div>
+                <h2>REALITY</h2>
+                <div class="hr-line" style="width: 80px; margin: 20px 0; height: 4px;"></div>
+                <p>
+                    Flooding remains a severe and recurring crisis in the Philippines, 
+                    overwhelming outdated infrastructure, disrupting daily life, and 
+                    endangering communities. Despite continuous efforts, traditional 
+                    engineering solutions have proven inadequate to handle the 
+                    escalating frequency and intensity of floods.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="causes">
+        <a href="#contents" class="home-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </a>
+        <div class="causes-container">
+            <div class="causes-header-area">
+                <div class="causes-title-text">CAUSES</div>
+            </div>
+            <div class="causes-grid">
+                <div class="cause-item">
+                    <div class="cause-text">
+                        • <strong>Inadequate Drainage Systems:</strong> Many existing drainage networks are undersized, poorly maintained, and unable to manage increased runoff from intense rainfall.
+                    </div>
+                    <div class="cause-img-frame">
+                        <img src="Picture8.png" alt="Drainage Systems">
+                    </div>
+                </div>
+                <div class="cause-item">
+                    <div class="cause-text">
+                        • <strong>River Siltation and Channel Blockages:</strong> Sedimentation reduces the capacity of rivers and canals, while improper waste disposal clogs waterways.
+                    </div>
+                    <div class="cause-img-frame">
+                        <img src="Picture9.png" alt="River Siltation">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="effects">
+        <a href="#contents" class="home-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </a>
+        <div class="effects-wrapper">
+            <div class="effects-left">
+                <div class="effects-header">
+                    <div class="effects-title-text">EFFECTS</div>
+                </div>
+                <ul class="effects-list">
+                    <li class="effects-item">
+                        <strong>Public Safety Risks:</strong>
+                        <p>Floodwaters pose direct threats to lives, contaminate water sources, and increase the spread of waterborne diseases.</p>
+                    </li>
+                    <li class="effects-item">
+                        <strong>Community Displacement:</strong>
+                        <p>Repeated flooding forces evacuations, displaces families, and disrupts livelihoods.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="effects-right">
+                <ul class="effects-list">
+                    <li class="effects-item">
+                        <strong>Infrastructure Damage:</strong>
+                        <p>Floods erode foundations, damage roads and bridges, and compromise public structures, requiring costly repairs.</p>
+                    </li>
+                    <li class="effects-item">
+                        <strong>Economic Disruption:</strong>
+                        <p>Transportation halts, businesses close, and agricultural lands are submerged, leading to significant financial losses.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="solutions">
+        <a href="#contents" class="home-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </a>
+        <div class="solution-container">
+            <div class="solution-header">
+                <div class="solution-title-text">SOLUTION</div>
+            </div>
+            <div class="solution-grid">
+                <div class="solution-img-frame">
+                    <img src="Picture10.png" alt="Engineering Solution">
+                </div>
+                <ul class="solution-list">
+                    <li>
+                        <strong>Modernize Drainage Infrastructure:</strong> 
+                        Design and implement larger, well-maintained drainage systems equipped with real-time monitoring sensors.
+                    </li>
+                    <li>
+                        <strong>Enhance River Management:</strong> 
+                        Conduct regular dredging and build multi-purpose detention basins to increase river capacity.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
